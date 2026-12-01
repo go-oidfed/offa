@@ -12,7 +12,7 @@ require (
 	github.com/gofiber/template/mustache/v3 v3.1.7
 	github.com/lestrrat-go/jwx/v4 v4.7.0
 	github.com/pkg/errors v0.9.1
-	github.com/redis/go-redis/v9 v9.24.0
+	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
 	github.com/valyala/fasthttp v1.81.0
 	github.com/vmihailenco/msgpack/v5 v5.4.1
