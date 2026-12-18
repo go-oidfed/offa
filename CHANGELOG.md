@@ -1,3 +1,75 @@
+## OFFA 0.7.1
+
+This release consists of the `go-oidfed/lib` upgrade to 0.16.0 (covering
+0.15.0 and 0.16.0) and dependency refreshes; OFFA's own code is unchanged
+apart from a documentation update to the supported signing algorithms.
+
+### Important
+
+- **Composite signatures are not verifiable across versions.** `go-oidfed/lib`
+  0.16.0 follows `draft-ietf-jose-pq-composite-sigs-07` and RFC 10073:
+  composite signatures produced by earlier releases no longer verify, and
+  signatures from this release do not verify under earlier versions of the
+  library. Re-sign issued artifacts after upgrading, or bridge the transition
+  with `compsig.SetLegacyBase64URLVerification(true)` on verifiers that must
+  keep accepting old signatures while they are in circulation.
+- **The composite algorithms `ML-DSA-65-Ed25519` and `ML-DSA-87-Ed448` are no
+  longer supported** (dropped upstream with the draft-07 update). A
+  configuration listing them now fails at startup with
+  `signing.*: unsupported signing algorithm …`. `ML-DSA-65-ES384` is new.
+
+### Enhancements
+
+- **Hardened federation HTTP client** (go-oidfed/lib 0.15.0). Response bodies
+  are capped at 4 MiB, GET redirects stay on the original host and port and
+  never downgrade https to http, POST requests are neither redirected nor
+  retried, and an outbound dial-control hook is available
+  (`oidfed.SetResponseBodyLimit` / `SetDialControl` / `SetMaxRedirects`).
+- **RFC 10070 conformance for client-authentication JWTs.** Assertions carry
+  the protected header `typ: client-authentication+jwt`, and the OIDC
+  token-endpoint client assertion uses the authorization server's issuer
+  identifier as `aud`. Federation-endpoint assertions (resolve, fetch, list,
+  trust mark) use the called entity's identifier as `aud` — for
+  auto-discovered per-trust-anchor resolve endpoints. Explicitly configured
+  `federation.external_resolver` endpoints keep the endpoint URL as `aud`.
+- **More robust OP discovery** (go-oidfed/lib 0.15.0). The
+  `SimpleEntityCollector` used for local OP discovery shares one worker pool
+  across the whole federation tree instead of spawning up to 128 workers per
+  level. Errors from `federation_list_endpoint`s are reported instead of
+  being read as an empty list. Cached trust chains are keyed on the trust
+  anchors' key thumbprints, so a rotated or re-pinned trust anchor no longer
+  serves previously verified chains; a failed initial trust-anchor JWKS poll
+  is retried in the background instead of aborting the refresher; and the
+  resolver's background cache-grace refresh is deduplicated per statement and
+  keyed on the elapsed (not remaining) lifetime fraction.
+- **Composite private keys are exported in the draft-07 private-key format.**
+  Existing PEM files keep loading; the legacy raw-scalar encoding is still
+  parsed on import.
+- **Documentation.** The supported-algorithm lists in
+  `docs/config/signing.md` now include `ML-DSA-65-ES384` and no longer list
+  the dropped composites.
+
+### Dependencies / Build
+
+- `go-oidfed/lib` 0.14.0 → **0.16.0**.
+- `lestrrat-go/jwx/v4` 4.6.0 → 4.7.2, `jwx-go/compsig/v4` 4.0.6 → 4.1.0
+  (indirect), `lestrrat-go/dsig` 1.4.0 → 1.5.0 (indirect),
+  `coreos/go-oidc/v3` 3.21.0 → 3.22.0, `go-jose/go-jose/v4` 4.1.7 → 4.1.8
+  (indirect), `redis/go-redis/v9` 9.23.0 → 9.24.1,
+  `lithammer/fuzzysearch` 1.1.8 → 1.1.9 (indirect).
+- `gofiber/fiber/v3` 3.6.1 → 3.8.0, `gofiber/template/mustache/v3` 3.1.4 →
+  3.1.8, `valyala/fasthttp` 1.77.0 → 1.83.0, `golang.org/x/oauth2` 0.37.0 →
+  0.38.0.
+- Indirect: `gofiber/schema` 1.9.2 → 1.11.2, `gofiber/template/v2` 2.1.5 →
+  2.1.8, `gofiber/utils/v2` 2.6.3 → 2.6.6, `klauspost/compress` 1.20.3 →
+  1.20.5, `molecule-man/go-brrr` 1.3.1 → 1.3.2-0.20261101111244-7f3bd1ff320b,
+  `golang.org/x/crypto` 0.58.0 → 0.61.0, `golang.org/x/net` 0.62.0 → 0.65.0,
+  `golang.org/x/sys` 0.49.0 → 0.51.0, `golang.org/x/text` 0.43.0 → 0.45.0.
+
+**Full Changelog**: https://github.com/go-oidfed/offa/compare/v0.7.0...v0.7.1
+
+---
+
 ## OFFA 0.7.0
 
 ### Enhancements
