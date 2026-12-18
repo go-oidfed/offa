@@ -113,10 +113,9 @@ Supported values are:
 - `ML-DSA-87` (post-quantum, NIST FIPS 204)
 - `ML-DSA-44-ES256` (composite ML-DSA-44 + ES256)
 - `ML-DSA-65-ES256` (composite ML-DSA-65 + ES256)
+- `ML-DSA-65-ES384` (composite ML-DSA-65 + ES384)
 - `ML-DSA-87-ES384` (composite ML-DSA-87 + ES384)
 - `ML-DSA-44-Ed25519` (composite ML-DSA-44 + Ed25519)
-- `ML-DSA-65-Ed25519` (composite ML-DSA-65 + Ed25519)
-- `ML-DSA-87-Ed448` (composite ML-DSA-87 + Ed448)
 
 ??? file "config.yaml"
 
@@ -273,10 +272,9 @@ Supported values are:
 - `ML-DSA-87` (post-quantum, NIST FIPS 204)
 - `ML-DSA-44-ES256` (composite ML-DSA-44 + ES256)
 - `ML-DSA-65-ES256` (composite ML-DSA-65 + ES256)
+- `ML-DSA-65-ES384` (composite ML-DSA-65 + ES384)
 - `ML-DSA-87-ES384` (composite ML-DSA-87 + ES384)
 - `ML-DSA-44-Ed25519` (composite ML-DSA-44 + Ed25519)
-- `ML-DSA-65-Ed25519` (composite ML-DSA-65 + Ed25519)
-- `ML-DSA-87-Ed448` (composite ML-DSA-87 + Ed448)
 
 By default, the following algorithms are allowed:
 - `ES256`
