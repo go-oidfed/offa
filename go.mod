@@ -10,7 +10,7 @@ require (
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/gofiber/fiber/v3 v3.8.0
 	github.com/gofiber/template/mustache/v3 v3.1.8
-	github.com/lestrrat-go/jwx/v4 v4.7.2
+	github.com/lestrrat-go/jwx/v4 v4.8.0
 	github.com/pkg/errors v0.9.1
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
